@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next';import {prisma} from '@/lib/prisma';
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base=process.env.NEXTAUTH_URL||'https://example.com';const titles=await prisma.donghua.findMany({where:{isPublished:true},select:{slug:true,updatedAt:true}});return [{url:base,lastModified:new Date(),changeFrequency:'daily',priority:1},...titles.map(t=>({url:`${base}/title/${t.slug}`,lastModified:t.updatedAt,changeFrequency:'weekly' as const,priority:.7}))];}
