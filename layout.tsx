@@ -1,0 +1,3 @@
+import './globals.css';import Navbar from '@/components/Navbar';import Providers from '@/components/Providers';
+export const metadata={metadataBase:new URL(process.env.NEXTAUTH_URL||'https://example.com'),title:{default:'Destiny TV — Enter a World Beyond',template:'%s | Destiny TV'},description:'Discover Donghua adventures, watch episodes and explore premium streaming on Destiny TV.',applicationName:'Destiny TV',openGraph:{title:'Destiny TV',description:'Your world of Donghua.',siteName:'Destiny TV',type:'website'},robots:{index:true,follow:true}};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Providers><Navbar/>{children}</Providers></body></html>}
