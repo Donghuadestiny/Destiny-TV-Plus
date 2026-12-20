@@ -1,109 +1,125 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 enum Role {
   USER
   ADMIN
 }
+
 enum Plan {
   FREE
   PREMIUM
 }
+
 enum SubscriptionStatus {
   ACTIVE
   PENDING
   CANCELLED
   EXPIRED
 }
+
 model User {
-  id String @id @default(cuid())
-  name String
-  email String @unique
-  passwordHash String
-  role Role @default(USER)
-  plan Plan @default(FREE)
-  createdAt DateTime @default(now())
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(USER)
+  plan          Plan           @default(FREE)
+  createdAt     DateTime       @default(now())
   subscriptions Subscription[]
-  progress WatchProgress[]
-  watchlist Watchlist[]
+  progress      WatchProgress[]
+  watchlist     Watchlist[]
 }
+
 model Donghua {
-  id String @id @default(cuid())
-  title String
-  slug String @unique
-  synopsis String @db.Text
-  posterUrl String
-  bannerUrl String
-  genre String[]
-  year Int?
-  status String @default("Ongoing")
-  isFeatured Boolean @default(false)
-  isPublished Boolean @default(false)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  seasons Season[]
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  synopsis    String   @db.Text
+  posterUrl   String
+  bannerUrl   String
+  genre       String[]
+  year        Int?
+  status      String   @default("Ongoing")
+  isFeatured  Boolean  @default(false)
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  seasons     Season[]
 }
+
 model Season {
-  id String @id @default(cuid())
-  number Int
-  title String
+  id        String    @id @default(cuid())
+  number    Int
+  title     String
   donghuaId String
-  donghua Donghua @relation(fields: [donghuaId], references: [id], onDelete: Cascade)
-  episodes Episode[]
+  donghua   Donghua   @relation(fields: [donghuaId], references: [id], onDelete: Cascade)
+  episodes  Episode[]
+
   @@unique([donghuaId, number])
 }
+
 model Episode {
-  id String @id @default(cuid())
-  number Int
-  title String
-  description String @db.Text
-  duration Int?
-  isPremium Boolean @default(false)
-  seasonId String
-  season Season @relation(fields: [seasonId], references: [id], onDelete: Cascade)
-  servers EpisodeServer[]
-  progress WatchProgress[]
+  id          String          @id @default(cuid())
+  number      Int
+  title       String
+  description String          @db.Text
+  duration    Int?
+  isPremium   Boolean         @default(false)
+  seasonId    String
+  season      Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  servers     EpisodeServer[]
+  progress    WatchProgress[]
+
   @@unique([seasonId, number])
 }
+
 model EpisodeServer {
-  id String @id @default(cuid())
-  label String
-  provider String
-  embedUrl String
-  isActive Boolean @default(true)
+  id        String  @id @default(cuid())
+  label     String
+  provider  String
+  embedUrl  String
+  isActive  Boolean @default(true)
   episodeId String
-  episode Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  episode   Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
 }
+
 model WatchProgress {
-  id String @id @default(cuid())
-  userId String
+  id        String   @id @default(cuid())
+  userId    String
   episodeId String
-  seconds Int @default(0)
+  seconds   Int      @default(0)
   updatedAt DateTime @updatedAt
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  episode Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  episode   Episode  @relation(fields: [episodeId], references: [id], onDelete: Cascade)
+
   @@unique([userId, episodeId])
 }
+
 model Watchlist {
-  id String @id @default(cuid())
-  userId String
+  id        String   @id @default(cuid())
+  userId    String
   donghuaId String
   createdAt DateTime @default(now())
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([userId, donghuaId])
 }
+
 model Subscription {
-  id String @id @default(cuid())
-  userId String
-  provider String
-  providerRef String? @unique
-  status SubscriptionStatus @default(PENDING)
-  startsAt DateTime?
-  endsAt DateTime?
-  createdAt DateTime @default(now())
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id          String             @id @default(cuid())
+  userId      String
+  provider    String
+  providerRef String?            @unique
+  status      SubscriptionStatus @default(PENDING)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime           @default(now())
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
