@@ -25,13 +25,13 @@ enum SubscriptionStatus {
 }
 
 model User {
-  id            String         @id @default(cuid())
+  id            String          @id @default(cuid())
   name          String
-  email         String         @unique
+  email         String          @unique
   passwordHash  String
-  role          Role           @default(USER)
-  plan          Plan           @default(FREE)
-  createdAt     DateTime       @default(now())
+  role          Role            @default(USER)
+  plan          Plan            @default(FREE)
+  createdAt     DateTime        @default(now())
   subscriptions Subscription[]
   progress      WatchProgress[]
   watchlist     Watchlist[]
@@ -48,6 +48,7 @@ model Donghua {
   year        Int?
   status      String   @default("Ongoing")
   isFeatured  Boolean  @default(false)
+  isTrending  Boolean  @default(false)
   isPublished Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -66,16 +67,20 @@ model Season {
 }
 
 model Episode {
-  id          String          @id @default(cuid())
-  number      Int
-  title       String
-  description String          @db.Text
-  duration    Int?
-  isPremium   Boolean         @default(false)
-  seasonId    String
-  season      Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
-  servers     EpisodeServer[]
-  progress    WatchProgress[]
+  id           String          @id @default(cuid())
+  number       Int
+  title        String
+  description  String          @db.Text
+  duration     Int?
+  isPremium    Boolean         @default(false)
+  section      String          @default("ongoing")
+  isScheduled  Boolean         @default(false)
+  scheduleDay  String?
+  createdAt    DateTime        @default(now())
+  seasonId     String
+  season       Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
+  servers      EpisodeServer[]
+  progress     WatchProgress[]
 
   @@unique([seasonId, number])
 }
@@ -86,6 +91,7 @@ model EpisodeServer {
   provider  String
   embedUrl  String
   isActive  Boolean @default(true)
+  isMain    Boolean @default(false)
   episodeId String
   episode   Episode @relation(fields: [episodeId], references: [id], onDelete: Cascade)
 }
