@@ -1,5 +1,6 @@
 .dx{--bg:#0a0f1f;--card:#121a33;--line:#1f2b4d;--txt:#eef1fb;--mut:#8a94b2;--acc:#19c37d;background:var(--bg);color:var(--txt);min-height:100vh;padding-bottom:28px}
-.dx-home{padding-bottom:88px}
+.dx-home{padding-bottom:88px;padding-top:64px}
+.dx-top{padding-top:64px}
 .dx *{box-sizing:border-box}
 .dx a{color:inherit;text-decoration:none}
 .dx img{display:block;width:100%;height:100%;object-fit:cover}
