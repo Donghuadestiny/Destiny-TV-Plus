@@ -8,7 +8,6 @@ import '../../dx.css';
 
 export const dynamic='force-dynamic';
 const slugify=(s:string)=>s.toLowerCase().replaceAll(' ','-');
-const ORDER=['Dailymotion','Rumble'];
 
 export default async function TitlePage({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{ep?:string;sort?:string}>}){
   const {slug}=await params;
@@ -19,7 +18,7 @@ export default async function TitlePage({params,searchParams}:{params:Promise<{s
   }catch{}
   if(item&&!item.isPublished)item=null;
   const demo:any=item?null:(demoTitles as any[]).find((t:any)=>slugify(t.title)===slug);
-  if(!item&&!demo)return <div className="dx"><div className="dx-info"><h1 className="dx-title">Title not found</h1><Link href="/">← Back home</Link></div></div>;
+  if(!item&&!demo)return <div className="dx dx-top"><div className="dx-info"><h1 className="dx-title">Title not found</h1><Link href="/">← Back home</Link></div></div>;
 
   const title:string=item?item.title:demo.title;
   const banner:string=item?item.bannerUrl:demo.banner;
@@ -46,12 +45,12 @@ export default async function TitlePage({params,searchParams}:{params:Promise<{s
   const locked=!!current&&current.isPremium&&!premium;
   const servers=current&&!locked
     ?[...current.servers].filter((s:any)=>s.isActive)
-        .sort((a:any,b:any)=>{const x=ORDER.indexOf(a.provider),y=ORDER.indexOf(b.provider);return (x<0?9:x)-(y<0?9:y);})
+        .sort((a:any,b:any)=>(b.isMain?1:0)-(a.isMain?1:0))
         .slice(0,3).map((s:any)=>({id:s.id,label:s.label,provider:s.provider,url:s.embedUrl}))
     :[];
   const asc=sp.sort==='asc';
 
-  return <div className="dx">
+  return <div className="dx dx-top">
     {current
       ?<DxPlayer key={current.id} locked={locked} servers={servers} poster={banner}/>
       :<div className="dx-player"><img src={banner} alt=""/><div className="dx-lock"><b>Episodes coming soon</b></div></div>}
@@ -64,7 +63,7 @@ export default async function TitlePage({params,searchParams}:{params:Promise<{s
         <span className="dx-tag">{status}</span>
         {genre.map((g:string)=><span key={g} className="dx-tag">{g}</span>)}
       </div>
-      {current&&<p className="dx-meta">Now playing: S{current.seasonNumber} · EP{current.number} — {current.title}{locked?' 🔒':''}</p>}
+      {current&&<p className="dx-meta">Now playing: S{current.seasonNumber} · EP{current.number} — {current.title}{locked?' (VIP)':''}</p>}
       <details className="dx-det"><summary>Details</summary><p className="dx-syn">{synopsis}</p></details>
     </div>
 
