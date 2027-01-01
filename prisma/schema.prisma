@@ -76,6 +76,7 @@ model Episode {
   section      String          @default("ongoing")
   isScheduled  Boolean         @default(false)
   scheduleDay  String?
+  scheduleTime String?
   createdAt    DateTime        @default(now())
   seasonId     String
   season       Season          @relation(fields: [seasonId], references: [id], onDelete: Cascade)
