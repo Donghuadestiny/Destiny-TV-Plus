@@ -134,17 +134,18 @@ export async function saveEpisode(fd:FormData){
   const section=String(fd.get('section')||'ongoing')==='latest'?'latest':'ongoing';
   const isScheduled=fd.get('scheduled')==='on';
   const scheduleDay=isScheduled?(String(fd.get('day')||'').trim()||null):null;
+  const scheduleTime=isScheduled?(String(fd.get('time')||'').trim()||null):null;
 
   let epId:string;
   if(ex){
     await prisma.episode.update({where:{id:ex.id},data:{
-      title:etitle||ex.title,isPremium,section,isScheduled,scheduleDay
+      title:etitle||ex.title,isPremium,section,isScheduled,scheduleDay,scheduleTime
     }});
     epId=ex.id;
   }else{
     const c=await prisma.episode.create({data:{
       seasonId:season.id,number:eNum,title:etitle||`Episode ${eNum}`,description:'',
-      isPremium,section,isScheduled,scheduleDay
+      isPremium,section,isScheduled,scheduleDay,scheduleTime
     }});
     epId=c.id;
   }
