@@ -110,6 +110,8 @@ export default async function Studio({searchParams}:{searchParams:Promise<SP>}){
           <select className="in" name="day" defaultValue={pre?.scheduleDay||'Saturday'}>
             {DAYS.map(d=><option key={d} value={d}>{d}</option>)}
           </select>
+          <label className="lb">Release time (example: 8:00 PM)</label>
+          <input className="in" name="time" defaultValue={pre?.scheduleTime||''} placeholder="8:00 PM"/>
           <div className="hint">When the real episode is ready: untick Scheduled, add the real link, press Save.</div>
 
           <label className="chk"><input type="checkbox" name="premium" defaultChecked={!!pre?.isPremium}/> Premium episode</label>
@@ -184,7 +186,7 @@ export default async function Studio({searchParams}:{searchParams:Promise<SP>}){
                 <div><b>S{s.number} · EP{e.number}</b> {e.title}</div>
                 <div style={{marginTop:5}}>
                   <span className="tag">{e.section==='latest'?'Latest':'Ongoing'}</span>
-                  {e.isScheduled&&<span className="tag">Scheduled · {e.scheduleDay}</span>}
+                  {e.isScheduled&&<span className="tag">Scheduled · {e.scheduleDay}{e.scheduleTime?` · ${e.scheduleTime}`:''}</span>}
                   {e.isPremium&&<span className="tag">VIP</span>}
                 </div>
                 {e.servers.map(sv=>(
